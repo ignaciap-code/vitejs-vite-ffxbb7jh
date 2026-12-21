@@ -343,6 +343,8 @@ function ModalReserva({ slot, onClose, onExito }: { slot: Slot; onClose: () => v
     if (error || !data?.ok) {
       if (data?.error === 'hora_tomada') {
         setErrores({ nombre: 'Esta hora ya fue tomada por otro estudiante. Por favor elige otro horario.' });
+      } else if (data?.error === 'muy_pronto') {
+        setErrores({ nombre: 'Esta hora empieza en menos de 2 horas y ya no se puede reservar. Por favor elige otro horario.' });
       } else {
         setErrores({ nombre: 'No se pudo reservar. Intenta nuevamente.' });
       }
