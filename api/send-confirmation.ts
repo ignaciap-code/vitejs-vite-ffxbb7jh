@@ -34,8 +34,10 @@ function buildCalendarLink(titulo: string, fechaRaw: string, horaRaw: string, de
   return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(titulo)}&dates=${start}/${endStr}&details=${encodeURIComponent(descripcion)}`;
 }
 
-async function enviarCorreo(to: string, toName: string, subject: string, html: string) {
-  return fetch('https://api.brevo.com/v3/smtp/email', {
+// Registra en Vercel la respuesta de Brevo (sin datos personales) para detectar correos que no salen.
+async function enviarCorreo(to: string, toName: string, subject: string, html: string): Promise<boolean> {
+  try {
+  const r = await fetch('https://api.brevo.com/v3/smtp/email', {
     method: 'POST',
     headers: {
       'api-key': BREVO_API_KEY,
@@ -48,6 +50,13 @@ async function enviarCorreo(to: string, toName: string, subject: string, html: s
       htmlContent: html,
     }),
   });
+  if (r.ok) console.log('Brevo aceptó el correo', r.status);
+  else console.error('Brevo rechazó el correo', r.status, (await r.text()).slice(0, 300));
+  return r.ok;
+  } catch (e) {
+    console.error('No se pudo contactar a Brevo', e);
+    return false;
+  }
 }
 
 export default async function handler(req: any, res: any) {
@@ -78,7 +87,7 @@ export default async function handler(req: any, res: any) {
   }
 
   // 1. Correo al estudiante
-  await enviarCorreo(correo, nombre,
+  const correoEnviado = await enviarCorreo(correo, nombre,
     'Confirmación de hora — Bienestar y Salud Mental Estudiantil UFT',
     `<div style="font-family:'Segoe UI',sans-serif;max-width:520px;margin:0 auto;padding:32px 24px;background:#f9f8ff;border-radius:16px;">
       <div style="background:linear-gradient(135deg,#3d2f7a,#7C6FAF);border-radius:12px;padding:24px;text-align:center;margin-bottom:24px;">
@@ -135,5 +144,5 @@ export default async function handler(req: any, res: any) {
     );
   }
 
-  return res.status(200).json({ ok: true });
+  return res.status(200).json({ ok: true, correoEnviado, encuesta: evaluacion?.enlace || null });
 }

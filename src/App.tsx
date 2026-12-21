@@ -302,7 +302,7 @@ function BannerCrisis() {
 }
 
 // ─── MODAL DE RESERVA ─────────────────────────────────────────────────────────
-function ModalReserva({ slot, onClose, onExito }: { slot: Slot; onClose: () => void; onExito: (s: Slot) => void }) {
+function ModalReserva({ slot, onClose, onExito }: { slot: Slot; onClose: () => void; onExito: (s: Slot, encuesta: Promise<string | null>) => void }) {
   const p = PSICOLOGAS.find(x => x.id === slot.psicologa_id)!;
   const [nombre, setNombre] = useState('');
   const [rut, setRut] = useState('');
@@ -352,7 +352,8 @@ function ModalReserva({ slot, onClose, onExito }: { slot: Slot; onClose: () => v
     // ─────────────────────────────────────────────────────────────────────────
 
     const psi = PSICOLOGAS.find(x => x.id === slot.psicologa_id);
-    fetch('/api/send-confirmation', {
+    // Envía los correos y devuelve el enlace de la encuesta (null si no corresponde o si falla).
+    const encuesta: Promise<string | null> = fetch('/api/send-confirmation', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -362,8 +363,8 @@ function ModalReserva({ slot, onClose, onExito }: { slot: Slot; onClose: () => v
         fechaRaw: slot.fecha,
         horaRaw: slot.hora,
       }),
-    });
-    onExito(slot);
+    }).then(r => r.json()).then(r => r.encuesta || null).catch(() => null);
+    onExito(slot, encuesta);
     setCargando(false);
   }
 
@@ -492,13 +493,15 @@ function VistaEstudiante({ slots, recargar }: { slots: Slot[]; recargar: () => v
   const [psicologaFiltro, setPsicologaFiltro] = useState<number | null>(null);
   const [slotSel, setSlotSel] = useState<Slot | null>(null);
   const [exito, setExito] = useState<Slot | null>(null);
+  const [encuesta, setEncuesta] = useState<{ slotId: Slot['id']; url: string } | null>(null);
 
   const disponibles = slots.filter(s => s.disponible && !s.realizada);
   const filtrados = psicologaFiltro ? disponibles.filter(s => s.psicologa_id === psicologaFiltro) : disponibles;
 
-  function handleExito(s: Slot) {
+  function handleExito(s: Slot, enlace: Promise<string | null>) {
     setSlotSel(null);
     setExito(s);
+    enlace.then(url => { if (url) setEncuesta({ slotId: s.id, url }); });
     recargar();
   }
 
@@ -518,6 +521,21 @@ function VistaEstudiante({ slots, recargar }: { slots: Slot[]; recargar: () => v
         borderRadius: 12, fontWeight: 700, fontSize: 14, color: '#166534',
         textDecoration: 'none', boxSizing: 'border-box', marginBottom: 12,
       }}>📅 Agregar a Google Calendar</a>
+      {encuesta?.slotId === exito.id && (
+        <div style={{
+          background: 'white', border: '1.5px solid #ede9f8', borderRadius: 12,
+          padding: 16, marginBottom: 12, textAlign: 'left',
+        }}>
+          <div style={{ fontWeight: 800, fontSize: 15, color: '#1a1040', marginBottom: 6 }}>Antes de tu hora: 2 minutos</div>
+          <p style={{ fontSize: 14, color: '#4a4560', lineHeight: 1.6, margin: '0 0 12px' }}>
+            Responde estas preguntas para que tu psicóloga prepare mejor la sesión. Es voluntario y no cambia tu atención.
+          </p>
+          <a href={encuesta.url} target="_blank" rel="noopener noreferrer" style={{
+            display: 'block', textAlign: 'center', padding: 12, background: '#3d2f7a', color: 'white',
+            borderRadius: 10, fontWeight: 700, fontSize: 14, textDecoration: 'none',
+          }}>📝 Responder encuesta</a>
+        </div>
+      )}
       <button onClick={() => setExito(null)} style={{
         width: '100%', padding: '12px 28px', background: '#3d2f7a', color: 'white',
         border: 'none', borderRadius: 12, fontWeight: 700, fontSize: 14,
