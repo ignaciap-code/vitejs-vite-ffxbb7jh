@@ -9,6 +9,10 @@
       "schedule": "0 13 * * *"
     },
     {
+      "path": "/api/enviar-evaluaciones",
+      "schedule": "0 14 * * *"
+    },
+    {
       "path": "/api/anonimizar-antiguos",
       "schedule": "0 14 1 * *"
     }

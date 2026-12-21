@@ -1,3 +1,6 @@
+import { createClient } from '@supabase/supabase-js';
+import { bloquePre, prepararPre } from './_evaluacion.js';
+
 const BREVO_API_KEY = process.env.BREVO_API_KEY || '';
 const CORREO_BIENESTAR = 'bienestaruft@gmail.com';
 
@@ -7,6 +10,10 @@ const CORREOS_PSICOLOGAS: Record<string, string> = {
   'Andrea García': 'andreagarcia@uft.cl',
   'Antonia Escalona': 'antoniaescalona95@gmail.com',
   'Macarena Lisperguer': 'mlisperguer@uft.cl',
+};
+
+const ID_PSICOLOGAS: Record<string, number> = {
+  'Francesca Figueroa': 1, 'Trinidad Montes': 2, 'Andrea García': 3, 'Antonia Escalona': 4, 'Macarena Lisperguer': 5,
 };
 
 function formatFecha(fecha: string) {
@@ -61,6 +68,15 @@ export default async function handler(req: any, res: any) {
     `Sesión de atención psicológica en Bienestar Estudiantil UFT.\nPsicóloga: ${psicologa}\nContacto: ${CORREO_BIENESTAR}`,
   );
 
+  // Evaluación pre/post: si algo falla, la confirmación sale igual que siempre.
+  let evaluacion: { codigo: string; enlace: string | null } | null = null;
+  try {
+    const db = createClient('https://rumestjktglrodfoatre.supabase.co', process.env.SUPABASE_SERVICE_ROLE_KEY || '');
+    evaluacion = await prepararPre(db, { psicologaId: ID_PSICOLOGAS[psicologa], correo, fecha: fechaRaw, hora: horaRaw });
+  } catch (e) {
+    console.error('Evaluación pre no preparada', e);
+  }
+
   // 1. Correo al estudiante
   await enviarCorreo(correo, nombre,
     'Confirmación de hora — Bienestar y Salud Mental Estudiantil UFT',
@@ -77,6 +93,7 @@ export default async function handler(req: any, res: any) {
         <div><span style="color:#7b6fa0;font-size:13px;">Hora</span><br/><strong>${horaRaw}</strong></div>
       </div>
       <a href="${calendarLinkEstudiante}" style="display:block;text-align:center;padding:12px;background:#f0fdf4;border:1.5px solid #86efac;border-radius:10px;font-weight:700;font-size:14px;color:#166534;text-decoration:none;margin-bottom:16px;">📅 Agregar a Google Calendar</a>
+      ${evaluacion?.enlace ? bloquePre(evaluacion.enlace) : ''}
       <p style="color:#7b6fa0;font-size:13px;">Si necesitas cancelar con más de 24 horas, puedes hacerlo desde la app. Si es con menos de 24 horas, escríbenos a <a href="mailto:bienestarysaludmental@uft.cl" style="color:#3d2f7a;">bienestarysaludmental@uft.cl</a>.</p>
       <p style="color:#a89ec0;font-size:12px;margin-top:24px;text-align:center;">Bienestar y Salud Mental UFT</p>
     </div>`
@@ -110,6 +127,7 @@ export default async function handler(req: any, res: any) {
           <div style="margin-bottom:8px;"><span style="color:#7b6fa0;font-size:13px;">Correo</span><br/><strong>${correo}</strong></div>
           <div style="margin-bottom:8px;"><span style="color:#7b6fa0;font-size:13px;">Fecha</span><br/><strong>${fechaFormateada}</strong></div>
           <div><span style="color:#7b6fa0;font-size:13px;">Hora</span><br/><strong>${horaRaw}</strong></div>
+          ${evaluacion ? `<div style="margin-top:8px;"><span style="color:#7b6fa0;font-size:13px;">Código de evaluación</span><br/><strong>${evaluacion.codigo}</strong></div>` : ''}
         </div>
         <a href="${calendarLinkPsicologa}" style="display:block;text-align:center;padding:12px;background:#f0fdf4;border:1.5px solid #86efac;border-radius:10px;font-weight:700;font-size:14px;color:#166534;text-decoration:none;margin-bottom:16px;">📅 Agregar a Google Calendar</a>
         <p style="color:#a89ec0;font-size:12px;text-align:center;">Bienestar y Salud Mental UFT</p>

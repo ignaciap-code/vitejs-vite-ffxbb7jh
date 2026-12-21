@@ -247,14 +247,14 @@ function PoliticaPrivacidad({ onClose }: { onClose: () => void }) {
         <div style={{ fontSize: 13, color: '#4a4560', lineHeight: 1.7 }}>
           <p style={{ color: '#7b6fa0', fontSize: 12, marginBottom: 16 }}>
             Unidad de Bienestar y Salud Mental — Dirección de Asuntos Estudiantiles — Universidad Finis Terrae<br/>
-            Última actualización: junio 2026
+            Última actualización: diciembre 2026
           </p>
           <h3 style={{ fontSize: 13, fontWeight: 800, color: '#1a1040', marginBottom: 6 }}>1. Responsable del tratamiento</h3>
           <p>La <strong>Unidad de Bienestar y Salud Mental</strong>, dependiente de la Dirección de Asuntos Estudiantiales de la Universidad Finis Terrae, es responsable del tratamiento de los datos personales recopilados a través de esta plataforma. Contacto: <a href="mailto:bienestarysaludmental@uft.cl" style={{ color: '#3d2f7a' }}>bienestarysaludmental@uft.cl</a></p>
           <h3 style={{ fontSize: 13, fontWeight: 800, color: '#1a1040', marginBottom: 6, marginTop: 16 }}>2. Datos que recopilamos</h3>
-          <p>Al agendar una hora, recopilamos exclusivamente: nombre completo, RUT, carrera y correo electrónico institucional. <strong>No recopilamos</strong> información sobre el motivo de consulta, diagnósticos ni ningún dato de salud mental.</p>
+          <p>Al agendar una hora, recopilamos exclusivamente: nombre completo, RUT, carrera y correo electrónico institucional. En esta plataforma <strong>no recopilamos</strong> información sobre el motivo de consulta, diagnósticos ni ningún dato de salud mental. Las encuestas voluntarias se responden en formularios de Google separados, identificadas con un código y no con su nombre, y piden su autorización antes de comenzar.</p>
           <h3 style={{ fontSize: 13, fontWeight: 800, color: '#1a1040', marginBottom: 6, marginTop: 16 }}>3. Finalidad del tratamiento</h3>
-          <p>Sus datos se utilizan exclusivamente para: gestionar y confirmar la reserva de hora de atención, y enviar recordatorios de la sesión agendada.</p>
+          <p>Sus datos se utilizan exclusivamente para: gestionar y confirmar la reserva de hora de atención, enviar recordatorios de la sesión agendada y enviarle encuestas breves y voluntarias para preparar su atención y evaluar el servicio. No responderlas no afecta su atención.</p>
           <h3 style={{ fontSize: 13, fontWeight: 800, color: '#1a1040', marginBottom: 6, marginTop: 16 }}>4. Base de legitimación</h3>
           <p>El tratamiento se basa en el <strong>consentimiento expreso, libre, específico e informado</strong> que usted otorga al momento de agendar su hora, conforme a la Ley N° 21.719 sobre Protección de Datos Personales de Chile.</p>
           <h3 style={{ fontSize: 13, fontWeight: 800, color: '#1a1040', marginBottom: 6, marginTop: 16 }}>5. Almacenamiento y seguridad</h3>
@@ -285,7 +285,7 @@ function BannerCrisis() {
           <span style={{ fontWeight: 800 }}>🆘 ¿Estás en crisis?</span>
           {' '}En horario hábil dirígete a <strong>UPA o DAE</strong>.
           Fuera de horario ve a <strong>urgencias</strong>, llama al{' '}
-          <a href="tel:#4141" style={{ color: '#92400e', fontWeight: 800 }}>#4141</a>
+          <a href="tel:*4141" style={{ color: '#92400e', fontWeight: 800 }}>*4141</a>
           {' '}o accede al{' '}
           <a href="https://www.programaquedatechile.cl" target="_blank" rel="noopener noreferrer"
             style={{ color: '#92400e', fontWeight: 800, textDecoration: 'underline' }}>
@@ -468,7 +468,7 @@ function ModalReserva({ slot, onClose, onExito }: { slot: Slot; onClose: () => v
                   style={{ marginTop: 2, width: 16, height: 16, cursor: 'pointer', flexShrink: 0 }}
                 />
                 <span style={{ fontSize: 12, color: '#4a4560', lineHeight: 1.5 }}>
-                  He leído y acepto que mis datos personales (nombre, RUT, carrera y correo) serán tratados por la Unidad de Bienestar y Salud Mental UFT, con la única finalidad de gestionar mi atención.
+                  He leído y acepto que mis datos personales (nombre, RUT, carrera y correo) serán tratados por la Unidad de Bienestar y Salud Mental UFT, para gestionar mi atención y enviarme encuestas voluntarias sobre ella.
                 </span>
               </label>
               {errores.terminos && <div style={{ fontSize: 11, color: '#e05a5a', marginTop: 6 }}>{errores.terminos}</div>}
