@@ -13,7 +13,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     <div style="font-family: 'Segoe UI', sans-serif; max-width: 520px; margin: 0 auto; padding: 32px 24px; background: #f9f8ff; border-radius: 16px;">
       <div style="text-align: center; margin-bottom: 24px;">
         <span style="font-size: 40px;">🌿</span>
-        <h2 style="color: #3d2f7a; margin: 8px 0 4px; font-size: 20px;">Equipo de Bienestar Estudiantil</h2>
+        <h2 style="color: #3d2f7a; margin: 8px 0 4px; font-size: 20px;">Equipo de Salud Mental y Bienestar Estudiantil</h2>
         <p style="color: #a89ec0; font-size: 13px; margin: 0;">Universidad Finis Terrae</p>
       </div>
 
@@ -37,7 +37,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       </div>
 
       <p style="color: #a89ec0; font-size: 12px; text-align: center; margin: 0;">
-        Bienestar y Salud Mental · Dirección de Asuntos Estudiantiles · UFT
+        Salud Mental y Bienestar Estudiantil · Dirección de Asuntos Estudiantiles · UFT
       </p>
     </div>
   `;
@@ -52,7 +52,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       body: JSON.stringify({
         sender: { name: 'Bienestar UFT', email: 'bienestarysaludmental@uft.cl' },
         to: [{ email: correo, name: nombre }],
-        subject: 'Te esperamos — Bienestar Estudiantil UFT',
+        subject: 'Te esperamos — Salud Mental y Bienestar Estudiantil UFT',
         htmlContent: html,
       }),
     });

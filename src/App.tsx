@@ -246,11 +246,11 @@ function PoliticaPrivacidad({ onClose }: { onClose: () => void }) {
         </div>
         <div style={{ fontSize: 13, color: '#4a4560', lineHeight: 1.7 }}>
           <p style={{ color: '#7b6fa0', fontSize: 12, marginBottom: 16 }}>
-            Unidad de Bienestar y Salud Mental — Dirección de Asuntos Estudiantiles — Universidad Finis Terrae<br/>
+            Salud Mental y Bienestar Estudiantil — Dirección de Asuntos Estudiantiles — Universidad Finis Terrae<br/>
             Última actualización: diciembre 2026
           </p>
           <h3 style={{ fontSize: 13, fontWeight: 800, color: '#1a1040', marginBottom: 6 }}>1. Responsable del tratamiento</h3>
-          <p>La <strong>Unidad de Bienestar y Salud Mental</strong>, dependiente de la Dirección de Asuntos Estudiantiales de la Universidad Finis Terrae, es responsable del tratamiento de los datos personales recopilados a través de esta plataforma. Contacto: <a href="mailto:bienestarysaludmental@uft.cl" style={{ color: '#3d2f7a' }}>bienestarysaludmental@uft.cl</a></p>
+          <p>El equipo de <strong>Salud Mental y Bienestar Estudiantil</strong>, dependiente de la Dirección de Asuntos Estudiantiles de la Universidad Finis Terrae, es responsable del tratamiento de los datos personales recopilados a través de esta plataforma. Contacto: <a href="mailto:bienestarysaludmental@uft.cl" style={{ color: '#3d2f7a' }}>bienestarysaludmental@uft.cl</a></p>
           <h3 style={{ fontSize: 13, fontWeight: 800, color: '#1a1040', marginBottom: 6, marginTop: 16 }}>2. Datos que recopilamos</h3>
           <p>Al agendar una hora, recopilamos exclusivamente: nombre completo, RUT, carrera y correo electrónico institucional. En esta plataforma <strong>no recopilamos</strong> información sobre el motivo de consulta, diagnósticos ni ningún dato de salud mental. Las encuestas voluntarias se responden en formularios de Google separados, identificadas con un código y no con su nombre, y piden su autorización antes de comenzar.</p>
           <h3 style={{ fontSize: 13, fontWeight: 800, color: '#1a1040', marginBottom: 6, marginTop: 16 }}>3. Finalidad del tratamiento</h3>
@@ -258,7 +258,7 @@ function PoliticaPrivacidad({ onClose }: { onClose: () => void }) {
           <h3 style={{ fontSize: 13, fontWeight: 800, color: '#1a1040', marginBottom: 6, marginTop: 16 }}>4. Base de legitimación</h3>
           <p>El tratamiento se basa en el <strong>consentimiento expreso, libre, específico e informado</strong> que usted otorga al momento de agendar su hora, conforme a la Ley N° 21.719 sobre Protección de Datos Personales de Chile.</p>
           <h3 style={{ fontSize: 13, fontWeight: 800, color: '#1a1040', marginBottom: 6, marginTop: 16 }}>5. Almacenamiento y seguridad</h3>
-          <p>Sus datos se almacenan en servidores seguros provistos por <strong>Supabase</strong> (infraestructura en la nube bajo estándares de seguridad internacionales). El acceso está restringido exclusivamente al equipo de la Unidad de Bienestar y Salud Mental.</p>
+          <p>Sus datos se almacenan en servidores seguros provistos por <strong>Supabase</strong> (infraestructura en la nube bajo estándares de seguridad internacionales). El acceso está restringido exclusivamente al equipo de Salud Mental y Bienestar Estudiantil.</p>
           <h3 style={{ fontSize: 13, fontWeight: 800, color: '#1a1040', marginBottom: 6, marginTop: 16 }}>6. Conservación de datos</h3>
           <p>Su nombre, RUT, correo y carrera se conservan hasta <strong>1 año</strong> desde la fecha de la sesión agendada. Transcurrido ese plazo, estos datos se anonimizan automáticamente, conservándose únicamente el registro estadístico (fecha, hora y psicóloga) sin ninguna información que permita identificarlo.</p>
           <h3 style={{ fontSize: 13, fontWeight: 800, color: '#1a1040', marginBottom: 6, marginTop: 16 }}>7. Sus derechos</h3>
@@ -471,7 +471,7 @@ function ModalReserva({ slot, onClose, onExito }: { slot: Slot; onClose: () => v
                   style={{ marginTop: 2, width: 16, height: 16, cursor: 'pointer', flexShrink: 0 }}
                 />
                 <span style={{ fontSize: 12, color: '#4a4560', lineHeight: 1.5 }}>
-                  He leído y acepto que mis datos personales (nombre, RUT, carrera y correo) serán tratados por la Unidad de Bienestar y Salud Mental UFT, para gestionar mi atención y enviarme encuestas voluntarias sobre ella.
+                  He leído y acepto que mis datos personales (nombre, RUT, carrera y correo) serán tratados por el equipo de Salud Mental y Bienestar Estudiantil UFT, para gestionar mi atención y enviarme encuestas voluntarias sobre ella.
                 </span>
               </label>
               {errores.terminos && <div style={{ fontSize: 11, color: '#e05a5a', marginTop: 6 }}>{errores.terminos}</div>}
@@ -514,9 +514,9 @@ function VistaEstudiante({ slots, recargar }: { slots: Slot[]; recargar: () => v
       <p style={{ color: '#7b6fa0', marginBottom: 8 }}>{PSICOLOGAS.find(p => p.id === exito.psicologa_id)?.nombre}</p>
       <p style={{ fontWeight: 700, color: '#3d2f7a', marginBottom: 20 }}>{formatFecha(exito.fecha)} a las {exito.hora}</p>
       <a href={buildGoogleCalendarUrl({
-        titulo: `Sesión Bienestar Estudiantil — ${PSICOLOGAS.find(p => p.id === exito.psicologa_id)?.nombre}`,
+        titulo: `Consejería · Salud Mental y Bienestar Estudiantil — ${PSICOLOGAS.find(p => p.id === exito.psicologa_id)?.nombre}`,
         fecha: exito.fecha, hora: exito.hora,
-        descripcion: `Sesión de atención psicológica en Bienestar Estudiantil UFT.\nPsicóloga: ${PSICOLOGAS.find(p => p.id === exito.psicologa_id)?.nombre}\nContacto: ${CORREO_BIENESTAR}`,
+        descripcion: `Sesión de atención psicológica en Salud Mental y Bienestar Estudiantil UFT.\nPsicóloga: ${PSICOLOGAS.find(p => p.id === exito.psicologa_id)?.nombre}\nContacto: ${CORREO_BIENESTAR}`,
       })} target="_blank" rel="noopener noreferrer" style={{
         display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
         width: '100%', padding: '12px', background: '#f0fdf4', border: '1.5px solid #86efac',
@@ -667,7 +667,7 @@ function VistaCancelar({ recargar }: { recargar: () => void }) {
     const p = PSICOLOGAS.find(x => x.id === s.psicologa_id);
     const subject = encodeURIComponent(`Solicitud de cancelación — ${s.nombre_estudiante}`);
     const body = encodeURIComponent(
-      `Estimado equipo de Bienestar y Salud Mental,\n\nSolicito cancelar mi sesión con menos de 24 horas de anticipación.\n\n` +
+      `Estimado equipo de Salud Mental y Bienestar Estudiantil,\n\nSolicito cancelar mi sesión con menos de 24 horas de anticipación.\n\n` +
       `Mis datos:\n• Nombre: ${s.nombre_estudiante}\n• RUT: ${s.rut_estudiante}\n` +
       `• Correo: ${s.correo_estudiante}\n• Psicóloga: ${p?.nombre}\n` +
       `• Fecha y hora: ${formatFecha(s.fecha)} a las ${s.hora}\n\nSaludos`
@@ -1454,12 +1454,12 @@ export default function App() {
   return (
     <div style={{ minHeight: '100vh', background: 'linear-gradient(160deg,#f0edfc 0%,#e8f4fb 60%,#f9f0f5 100%)', fontFamily: "'Segoe UI',system-ui,sans-serif" }}>
       <div style={{ background: 'white', borderBottom: '1.5px solid #e8e4f0', padding: '0 24px', position: 'sticky', top: 0, zIndex: 100 }}>
-        <div style={{ maxWidth: 720, margin: '0 auto', display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: 62 }}>
+        <div style={{ maxWidth: 720, margin: '0 auto', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '6px 12px', minHeight: 62, padding: '8px 0', boxSizing: 'border-box' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
             <div style={{ width: 34, height: 34, borderRadius: 10, background: 'linear-gradient(135deg,#3d2f7a,#7C6FAF)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 17 }}>🌿</div>
-            <div>
-              <div style={{ fontWeight: 900, fontSize: 15, color: '#1a1040' }}>Bienestar Estudiantil</div>
-              <div style={{ fontSize: 11, color: '#a89ec0' }}>Agenda tu hora de atención</div>
+            <div style={{ textAlign: 'left' }}>
+              <div style={{ fontWeight: 900, fontSize: 15, lineHeight: 1.2, color: '#1a1040' }}>Salud Mental</div>
+              <div style={{ fontWeight: 700, fontSize: 11, color: '#5d5282' }}>y Bienestar Estudiantil</div>
             </div>
           </div>
           <div style={{ display: 'flex', gap: 4 }}>

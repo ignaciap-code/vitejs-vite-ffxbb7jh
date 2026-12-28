@@ -1,6 +1,6 @@
 const BREVO_API_KEY = process.env.BREVO_API_KEY || '';
 const CORREO_BIENESTAR = 'bienestaruft@gmail.com';
-const URL_APP = 'https://vitejs-vite-ffxbb7jh.vercel.app/';
+const URL_APP = 'https://consejerias-salud-mental.vercel.app/';
 
 const PSICOLOGAS: Record<number, { nombre: string; correo: string }> = {
   1: { nombre: 'Francesca Figueroa', correo: 'ffigueroa@uft.cl' },
@@ -26,7 +26,7 @@ async function enviarCorreo(to: string, toName: string, subject: string, html: s
       'Content-Type': 'application/json',
     },
     body: JSON.stringify({
-      sender: { name: 'Bienestar y Salud Mental UFT', email: 'bienestaruft@gmail.com' },
+      sender: { name: 'Salud Mental y Bienestar Estudiantil UFT', email: 'bienestaruft@gmail.com' },
       to: [{ email: to, name: toName }],
       subject,
       htmlContent: html,
@@ -67,7 +67,7 @@ export default async function handler(req: any, res: any) {
       <p style="color:#7b6fa0;font-size:13px;line-height:1.6;">
         Si tienes dudas o es urgente, puedes escribirnos directamente a ${CORREO_BIENESTAR}.
       </p>
-      <p style="color:#a89ec0;font-size:12px;margin-top:24px;text-align:center;">Bienestar y Salud Mental UFT</p>
+      <p style="color:#a89ec0;font-size:12px;margin-top:24px;text-align:center;">Salud Mental y Bienestar Estudiantil UFT</p>
     </div>
   `;
 

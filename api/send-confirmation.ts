@@ -44,7 +44,7 @@ async function enviarCorreo(to: string, toName: string, subject: string, html: s
       'Content-Type': 'application/json',
     },
     body: JSON.stringify({
-      sender: { name: 'Bienestar y Salud Mental UFT', email: 'bienestaruft@gmail.com' },
+      sender: { name: 'Salud Mental y Bienestar Estudiantil UFT', email: 'bienestaruft@gmail.com' },
       to: [{ email: to, name: toName }],
       subject,
       htmlContent: html,
@@ -73,8 +73,8 @@ export default async function handler(req: any, res: any) {
     `Estudiante: ${nombre}\nCorreo: ${correo}\nPsicóloga: ${psicologa}`,
   );
   const calendarLinkEstudiante = buildCalendarLink(
-    `Sesión Bienestar Estudiantil — ${psicologa}`, fechaRaw, horaRaw,
-    `Sesión de atención psicológica en Bienestar Estudiantil UFT.\nPsicóloga: ${psicologa}\nContacto: ${CORREO_BIENESTAR}`,
+    `Consejería · Salud Mental y Bienestar Estudiantil — ${psicologa}`, fechaRaw, horaRaw,
+    `Sesión de atención psicológica en Salud Mental y Bienestar Estudiantil UFT.\nPsicóloga: ${psicologa}\nContacto: ${CORREO_BIENESTAR}`,
   );
 
   // Evaluación pre/post: si algo falla, la confirmación sale igual que siempre.
@@ -88,11 +88,11 @@ export default async function handler(req: any, res: any) {
 
   // 1. Correo al estudiante
   const correoEnviado = await enviarCorreo(correo, nombre,
-    'Confirmación de hora — Bienestar y Salud Mental Estudiantil UFT',
+    'Confirmación de hora — Salud Mental y Bienestar Estudiantil UFT',
     `<div style="font-family:'Segoe UI',sans-serif;max-width:520px;margin:0 auto;padding:32px 24px;background:#f9f8ff;border-radius:16px;">
       <div style="background:linear-gradient(135deg,#3d2f7a,#7C6FAF);border-radius:12px;padding:24px;text-align:center;margin-bottom:24px;">
         <div style="font-size:32px;margin-bottom:8px;">🌿</div>
-        <h1 style="color:white;font-size:18px;margin:0;font-weight:900;">Bienestar y Salud Mental UFT</h1>
+        <h1 style="color:white;font-size:18px;margin:0;font-weight:900;">Salud Mental y Bienestar Estudiantil UFT</h1>
       </div>
       <p style="color:#1a1040;font-size:15px;">Hola <strong>${nombre}</strong>,</p>
       <p style="color:#1a1040;font-size:15px;">Tu hora ha sido agendada exitosamente.</p>
@@ -104,7 +104,7 @@ export default async function handler(req: any, res: any) {
       <a href="${calendarLinkEstudiante}" style="display:block;text-align:center;padding:12px;background:#f0fdf4;border:1.5px solid #86efac;border-radius:10px;font-weight:700;font-size:14px;color:#166534;text-decoration:none;margin-bottom:16px;">📅 Agregar a Google Calendar</a>
       ${evaluacion?.enlace ? bloquePre(evaluacion.enlace) : ''}
       <p style="color:#7b6fa0;font-size:13px;">Si necesitas cancelar con más de 24 horas, puedes hacerlo desde la app. Si es con menos de 24 horas, escríbenos a <a href="mailto:bienestarysaludmental@uft.cl" style="color:#3d2f7a;">bienestarysaludmental@uft.cl</a>.</p>
-      <p style="color:#a89ec0;font-size:12px;margin-top:24px;text-align:center;">Bienestar y Salud Mental UFT</p>
+      <p style="color:#a89ec0;font-size:12px;margin-top:24px;text-align:center;">Salud Mental y Bienestar Estudiantil UFT</p>
     </div>`
   );
 
@@ -120,7 +120,7 @@ export default async function handler(req: any, res: any) {
         <div style="margin-bottom:8px;"><span style="color:#7b6fa0;font-size:13px;">Fecha</span><br/><strong>${fechaFormateada}</strong></div>
         <div><span style="color:#7b6fa0;font-size:13px;">Hora</span><br/><strong>${horaRaw}</strong></div>
       </div>
-      <p style="color:#a89ec0;font-size:12px;text-align:center;">Bienestar y Salud Mental UFT</p>
+      <p style="color:#a89ec0;font-size:12px;text-align:center;">Salud Mental y Bienestar Estudiantil UFT</p>
     </div>`
   );
 
@@ -139,7 +139,7 @@ export default async function handler(req: any, res: any) {
           ${evaluacion ? `<div style="margin-top:8px;"><span style="color:#7b6fa0;font-size:13px;">Código de evaluación</span><br/><strong>${evaluacion.codigo}</strong></div>` : ''}
         </div>
         <a href="${calendarLinkPsicologa}" style="display:block;text-align:center;padding:12px;background:#f0fdf4;border:1.5px solid #86efac;border-radius:10px;font-weight:700;font-size:14px;color:#166534;text-decoration:none;margin-bottom:16px;">📅 Agregar a Google Calendar</a>
-        <p style="color:#a89ec0;font-size:12px;text-align:center;">Bienestar y Salud Mental UFT</p>
+        <p style="color:#a89ec0;font-size:12px;text-align:center;">Salud Mental y Bienestar Estudiantil UFT</p>
       </div>`
     );
   }

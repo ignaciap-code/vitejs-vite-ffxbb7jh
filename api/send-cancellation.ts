@@ -35,7 +35,7 @@ async function enviarCorreo(to: string, toName: string, subject: string, html: s
       'Content-Type': 'application/json',
     },
     body: JSON.stringify({
-      sender: { name: 'Bienestar y Salud Mental UFT', email: 'bienestaruft@gmail.com' },
+      sender: { name: 'Salud Mental y Bienestar Estudiantil UFT', email: 'bienestaruft@gmail.com' },
       to: [{ email: to, name: toName }],
       subject,
       htmlContent: html,
@@ -71,7 +71,7 @@ export default async function handler(req: any, res: any) {
         <div><span style="color:#7b6fa0;font-size:13px;">Hora</span><br/><strong>${horaRaw}</strong></div>
       </div>
       <a href="${calendarLink}" style="display:block;text-align:center;padding:12px;background:#fff1f1;border:1.5px solid #fca5a5;border-radius:10px;font-weight:700;font-size:14px;color:#b91c1c;text-decoration:none;margin-bottom:16px;">📅 Registrar cancelación en Google Calendar</a>
-      <p style="color:#a89ec0;font-size:12px;margin-top:24px;text-align:center;">Bienestar y Salud Mental UFT</p>
+      <p style="color:#a89ec0;font-size:12px;margin-top:24px;text-align:center;">Salud Mental y Bienestar Estudiantil UFT</p>
     </div>
   `;
 
