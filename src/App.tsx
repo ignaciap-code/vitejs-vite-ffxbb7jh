@@ -607,7 +607,8 @@ function VistaEstudiante({ slots, recargar }: { slots: Slot[]; recargar: () => v
 // ─── VISTA CANCELAR ───────────────────────────────────────────────────────────
 function VistaCancelar({ recargar }: { recargar: () => void }) {
   const [rut, setRut] = useState('');
-  const [rutBuscado, setRutBuscado] = useState<string | null>(null);
+  const [correo, setCorreo] = useState('');
+  const [buscado, setBuscado] = useState<{ rut: string; correo: string } | null>(null);
   const [misReservas, setMisReservas] = useState<Slot[]>([]);
   const [error, setError] = useState('');
   const [cargando, setCargando] = useState(false);
@@ -615,12 +616,13 @@ function VistaCancelar({ recargar }: { recargar: () => void }) {
 
   async function buscar() {
     if (!validarRut(rut)) { setError('RUT inválido'); return; }
-    setError(''); setBuscando(true); setRutBuscado(rut);
+    if (!correo.includes('@')) { setError('Escribe el correo con que reservaste'); return; }
+    setError(''); setBuscando(true); setBuscado({ rut, correo });
     try {
       const resp = await fetch('/api/buscar-reserva', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ rut }),
+        body: JSON.stringify({ rut, correo }),
       });
       const body = await resp.json();
       if (!resp.ok) { setError(body.error || 'Error al buscar'); setMisReservas([]); }
@@ -637,7 +639,7 @@ function VistaCancelar({ recargar }: { recargar: () => void }) {
     const resp = await fetch('/api/cancelar-reserva', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ id: s.id, rut: rutBuscado }),
+      body: JSON.stringify({ id: s.id, ...buscado }),
     });
     if (!resp.ok) {
       const body = await resp.json().catch(() => ({}));
@@ -676,21 +678,27 @@ function VistaCancelar({ recargar }: { recargar: () => void }) {
   return (
     <div>
       <h2 style={{ fontSize: 20, fontWeight: 900, color: '#1a1040', marginBottom: 4 }}>Cancelar hora</h2>
-      <p style={{ color: '#7b6fa0', marginBottom: 20, fontSize: 14 }}>Ingresa tu RUT para ver tus reservas activas</p>
-      <div style={{ display: 'flex', gap: 8, marginBottom: 24 }}>
-        <input value={rut} onChange={e => { setRut(e.target.value); setError(''); }}
-          onKeyDown={e => e.key === 'Enter' && buscar()} placeholder="12.345.678-9"
-          style={{ flex: 1, padding: '10px 14px', borderRadius: 10, boxSizing: 'border-box',
-            border: `1.5px solid ${error ? '#e05a5a' : '#dcd7f0'}`, fontSize: 14, fontFamily: 'inherit', outline: 'none' }} />
-        <button onClick={buscar} style={{
-          padding: '10px 20px', background: '#3d2f7a', color: 'white',
-          border: 'none', borderRadius: 10, fontWeight: 700, fontSize: 14,
+      <p style={{ color: '#7b6fa0', marginBottom: 20, fontSize: 14 }}>Para proteger tu información, te pedimos los mismos datos con que reservaste.</p>
+      <form onSubmit={e => { e.preventDefault(); buscar(); }} style={{ display: 'flex', flexDirection: 'column', gap: 12, marginBottom: 24 }}>
+        <label style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: 13, fontWeight: 700, color: '#5d5282' }}>RUT
+          <input value={rut} onChange={e => { setRut(e.target.value); setError(''); }} placeholder="12.345.678-9"
+            style={{ padding: '11px 14px', borderRadius: 10, boxSizing: 'border-box', width: '100%',
+              border: `1.5px solid ${error ? '#e05a5a' : '#dcd7f0'}`, fontSize: 16, fontFamily: 'inherit' }} />
+        </label>
+        <label style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: 13, fontWeight: 700, color: '#5d5282' }}>Correo con que reservaste
+          <input type="email" autoComplete="email" value={correo} onChange={e => { setCorreo(e.target.value); setError(''); }}
+            style={{ padding: '11px 14px', borderRadius: 10, boxSizing: 'border-box', width: '100%',
+              border: `1.5px solid ${error ? '#e05a5a' : '#dcd7f0'}`, fontSize: 16, fontFamily: 'inherit' }} />
+        </label>
+        <button type="submit" disabled={buscando} style={{
+          padding: '12px 20px', background: '#3d2f7a', color: 'white',
+          border: 'none', borderRadius: 10, fontWeight: 700, fontSize: 15,
           cursor: 'pointer', fontFamily: 'inherit',
-        }}>Buscar</button>
-      </div>
+        }}>{buscando ? 'Buscando…' : 'Buscar mi hora'}</button>
+      </form>
       {error && <div style={{ fontSize: 12, color: '#e05a5a', marginBottom: 12 }}>{error}</div>}
-      {rutBuscado && !buscando && misReservas.length === 0 && !error && (
-        <div style={{ textAlign: 'center', padding: 40, color: '#a89ec0' }}>No tienes horas reservadas</div>
+      {buscado && !buscando && misReservas.length === 0 && !error && (
+        <div style={{ textAlign: 'center', padding: 40, color: '#a89ec0' }}>No encontramos horas activas con esos datos. Revisa que el correo sea el mismo con que reservaste.</div>
       )}
       {misReservas.map(s => {
         const p = PSICOLOGAS.find(x => x.id === s.psicologa_id)!;

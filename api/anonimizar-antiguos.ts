@@ -20,27 +20,27 @@ export default async function handler(req: any, res: any) {
   limite.setDate(limite.getDate() - RETENCION_DIAS);
   const limiteStr = limite.toISOString().slice(0, 10); // YYYY-MM-DD
 
-  const { data: aAnonimizar, error: errBusqueda } = await supabase
-    .from('slots')
-    .select('id')
-    .lt('fecha', limiteStr)
-    .not('nombre_estudiante', 'is', null);
-
-  if (errBusqueda) return res.status(500).json({ error: errBusqueda.message });
-  if (!aAnonimizar || aAnonimizar.length === 0) {
-    return res.status(200).json({ ok: true, anonimizados: 0 });
-  }
-
-  const { error: errUpdate } = await supabase
+  const { data: slots, error: errSlots } = await supabase
     .from('slots')
     .update({
       nombre_estudiante: null, rut_estudiante: null,
       correo_estudiante: null, carrera: null,
       reserva_nombre: null, reserva_rut: null, reserva_correo: null, reserva_carrera: null,
     })
-    .in('id', aAnonimizar.map((s: { id: string }) => s.id));
+    .lt('fecha', limiteStr)
+    .or('nombre_estudiante.not.is.null,rut_estudiante.not.is.null,correo_estudiante.not.is.null')
+    .select('id');
+  if (errSlots) return res.status(500).json({ error: errSlots.message });
 
-  if (errUpdate) return res.status(500).json({ error: errUpdate.message });
+  // El historial (cancelaciones, inasistencias, horas eliminadas) guarda los
+  // mismos datos, así que se limpia con el mismo plazo.
+  const { data: historial, error: errHistorial } = await supabase
+    .from('slots_log')
+    .update({ nombre_estudiante: null, rut_estudiante: null, correo_estudiante: null })
+    .lt('fecha', limiteStr)
+    .or('nombre_estudiante.not.is.null,rut_estudiante.not.is.null,correo_estudiante.not.is.null')
+    .select('id');
+  if (errHistorial) return res.status(500).json({ error: errHistorial.message });
 
-  return res.status(200).json({ ok: true, anonimizados: aAnonimizar.length });
+  return res.status(200).json({ ok: true, anonimizados: slots?.length ?? 0, historial: historial?.length ?? 0 });
 }
